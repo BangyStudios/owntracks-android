@@ -112,6 +112,11 @@ class AospLocationProviderClient(val context: Context) : LocationProviderClient(
           LocationRequestCompat.Builder(locationRequest.interval.toMillis())
               .setMinUpdateDistanceMeters(locationRequest.smallestDisplacement ?: 10f)
               .setQuality(qualityForPriority(locationRequest.priority))
+              .apply {
+                // Lets us receive locations other clients caused (e.g. the passive provider while
+                // another app runs the GPS) faster than our own interval, at no extra cost.
+                locationRequest.fastestInterval?.let { setMinUpdateIntervalMillis(it.toMillis()) }
+              }
               .build()
       locationSourcesForPriority(locationRequest.priority)
           .apply {

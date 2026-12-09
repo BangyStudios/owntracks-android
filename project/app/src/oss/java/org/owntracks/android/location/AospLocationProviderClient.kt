@@ -99,7 +99,7 @@ class AospLocationProviderClient(val context: Context) : LocationProviderClient(
             override fun onProviderDisabled(provider: String) {}
 
             @Suppress("DEPRECATION")
-            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+            override fun onStatusChanged(provider: String, status: Int, extras: Bundle?) {}
           }
       callbacks[clientCallBack] = listener
       val request =

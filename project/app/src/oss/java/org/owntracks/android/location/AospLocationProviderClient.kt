@@ -36,6 +36,12 @@ class AospLocationProviderClient(val context: Context) : LocationProviderClient(
   private fun locationSourcesForPriority(priority: LocatorPriority): Set<LocationSources> =
       when (priority) {
         LocatorPriority.HighAccuracy -> setOf(LocationSources.GPS)
+        // Not the fused provider: the platform merges every client's fused request using the
+        // highest quality among them, so another app's balanced request (e.g. the system
+        // TwilightService) would make our interval wake the GPS despite QUALITY_LOW_POWER.
+        LocatorPriority.LowPower ->
+            setOf(LocationSources.NETWORK, LocationSources.PASSIVE)
+                .intersect(availableLocationProviders)
         LocatorPriority.NoPower ->
             setOf(LocationSources.PASSIVE).intersect(availableLocationProviders)
         else ->
